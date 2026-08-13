@@ -5,7 +5,6 @@
   const vinyl = document.getElementById("vinyl");
   const hint = document.getElementById("audioHint");
   const loader = document.getElementById("loader");
-  const membersRoot = document.getElementById("members");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
@@ -59,47 +58,6 @@
       el.addEventListener("mouseenter", () => ring.classList.add("hover"));
       el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
     });
-  }
-
-  const members = Array.isArray(cfg.members) ? cfg.members.filter((m) => m && m.name) : [];
-
-  if (members.length) {
-    membersRoot.innerHTML = members
-      .map(
-        (m) => `
-        <article class="member reveal">
-          ${
-            m.photo
-              ? `<img src="${m.photo}" alt="${m.name}" />`
-              : `<div class="ph">${(m.name || "?").slice(0, 1)}</div>`
-          }
-          <h3>${m.name}</h3>
-          ${m.handle ? `<span class="handle">${m.handle}</span>` : ""}
-          ${m.verse ? `<p class="verse">${m.verse}</p>` : ""}
-        </article>`
-      )
-      .join("");
-    membersRoot.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
-  } else {
-    const seats = [
-      { mark: "♡", name: "energy", verse: "дофамин в каждом кадре" },
-      { mark: "✦", name: "стиль", verse: "локации, в которые влюбляются" },
-      { mark: "01", name: "ugc", verse: "бренды мечты пишут сами" },
-      { mark: "☕", name: "brunch", verse: "встречи, где рождаются рилсы" },
-      { mark: "03", name: "рилсы", verse: "снимаем жизнь на миллион" },
-      { mark: "🫂", name: "family", verse: "рядом, когда крылья дрожат" }
-    ];
-    membersRoot.innerHTML = seats
-      .map(
-        (s) => `
-        <article class="member reveal">
-          <div class="ph">${s.mark}</div>
-          <h3>${s.name}</h3>
-          <p class="verse">${s.verse}</p>
-        </article>`
-      )
-      .join("");
-    membersRoot.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
   }
 
   let ready = false;

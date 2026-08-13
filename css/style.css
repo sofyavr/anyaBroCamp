@@ -772,77 +772,108 @@ body::after {
   color: var(--chocolate-soft);
 }
 
-/* ── family ── */
+/* ── family stickers ── */
 
-.members {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.8rem 1.4rem;
-  max-width: 1100px;
+.sticker-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.1rem;
+  max-width: 820px;
   margin: 0 auto;
+  padding: 1.5rem 0.5rem 0.5rem;
 }
 
-.member {
-  background: var(--milk);
-  padding: 12px 12px 16px;
-  box-shadow: 0 14px 28px rgba(60, 42, 34, 0.12);
-  transform: rotate(var(--r, -2deg));
-  transition: transform 0.35s;
-}
-
-.member:nth-child(2n) {
-  --r: 3deg;
-}
-
-.member:nth-child(3n) {
-  --r: -4deg;
-}
-
-.member:hover {
-  transform: rotate(0deg) translateY(-8px);
-}
-
-.member img,
-.member .ph {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.member .ph {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, #efe3cc, #d8c3a4);
-  color: var(--chocolate);
-  font-family: var(--script);
-  font-size: 2.4rem;
-}
-
-.member h3 {
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
   font-family: var(--serif);
-  font-size: 1.45rem;
-  text-align: center;
-  margin-top: 0.7rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  border: 1.5px solid var(--chocolate);
+  box-shadow: 3px 4px 0 rgba(60, 42, 34, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
 }
 
-.member .handle {
-  display: block;
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--taupe);
+.sticker:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.04) !important;
+  box-shadow: 5px 8px 0 rgba(60, 42, 34, 0.22);
+  z-index: 2;
 }
 
-.member .verse {
-  margin-top: 0.45rem;
-  text-align: center;
+.s-cream {
+  background: var(--butter-deep);
+  color: var(--chocolate);
+}
+
+.s-milk {
+  background: var(--milk);
+  color: var(--chocolate);
+}
+
+.s-choc {
+  background: var(--chocolate);
+  color: var(--cream);
+  border-color: var(--chocolate);
+}
+
+.s-pink {
+  background: #f3d5de;
+  color: var(--chocolate);
+  border-color: var(--pink);
   font-family: var(--script);
-  font-size: 1.25rem;
-  color: var(--pink);
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  letter-spacing: 0;
 }
 
-.member:nth-child(3n + 2) {
-  margin-top: 1.4rem;
+.sticker.stamp-edge {
+  border-style: dashed;
+  border-width: 2px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-family: var(--sans);
 }
+
+.sticker.ticket {
+  border-radius: 4px;
+  padding-inline: 1.5rem;
+  background-image:
+    radial-gradient(circle at 0 50%, transparent 8px, var(--butter-deep) 8.5px),
+    radial-gradient(circle at 100% 50%, transparent 8px, var(--butter-deep) 8.5px);
+  background-color: var(--butter-deep);
+}
+
+.sticker.seal {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  box-shadow: 0 0 0 4px rgba(247, 240, 228, 0.5), 3px 4px 0 rgba(60, 42, 34, 0.18);
+}
+
+.sticker.note {
+  font-family: var(--script);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  padding: 0.85rem 1.4rem;
+  background: #f7efe3;
+  box-shadow: 4px 5px 0 rgba(60, 42, 34, 0.12);
+}
+
+.rot-1 { transform: rotate(1.5deg); }
+.rot-2 { transform: rotate(2.8deg); }
+.rot-3 { transform: rotate(4deg); }
+.rot-4 { transform: rotate(5.5deg); }
+.rot-n1 { transform: rotate(-1.5deg); }
+.rot-n2 { transform: rotate(-2.8deg); }
+.rot-n3 { transform: rotate(-4deg); }
+.rot-n4 { transform: rotate(-5deg); }
 
 /* ── anthem ── */
 
@@ -1065,14 +1096,6 @@ body::after {
     grid-template-columns: 1fr;
   }
 
-  .members {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .member:nth-child(3n + 2) {
-    margin-top: 0;
-  }
-
   .hero,
   .section {
     padding: 3.5rem 5vw;
@@ -1113,9 +1136,8 @@ body::after {
 }
 
 @media (max-width: 560px) {
-  .members {
-    grid-template-columns: 1fr;
-    max-width: 300px;
+  .sticker-board {
+    gap: 0.75rem;
   }
 
   .announce {
