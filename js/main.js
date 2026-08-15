@@ -60,6 +60,72 @@
     });
   }
 
+  const albumRoot = document.getElementById("album");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const album = Array.isArray(cfg.album) ? cfg.album.filter((s) => s && s.photo) : [];
+
+  const openLightbox = (photo, name) => {
+    lightboxImg.src = photo;
+    lightboxImg.alt = name || "звезда fam core";
+    lightboxCaption.textContent = name || "one of many stars";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+    document.body.style.overflow = "";
+  };
+
+  if (albumRoot && album.length) {
+    albumRoot.innerHTML = album
+      .map(
+        (star, i) => `
+        <figure class="album-pin reveal" data-photo="${star.photo}" data-name="${star.name || ""}" style="transition-delay:${(i % 6) * 0.05}s">
+          <div class="album-split"><span>тогда</span><span>сейчас</span></div>
+          <img src="${star.photo}" alt="${star.name || "звезда fam core"}" loading="lazy" />
+          <figcaption>
+            <span class="pin-name">${star.name || "xo"}</span>
+            <span class="pin-meta">fam core</span>
+          </figcaption>
+        </figure>`
+      )
+      .join("");
+
+    const pinIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            pinIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    albumRoot.querySelectorAll(".reveal").forEach((el) => pinIO.observe(el));
+
+    albumRoot.addEventListener("click", (e) => {
+      const pin = e.target.closest(".album-pin");
+      if (!pin) return;
+      openLightbox(pin.dataset.photo, pin.dataset.name);
+    });
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.classList.contains("lightbox-close")) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+  }
+
   let playing = false;
   const hasTrack = Boolean(cfg.audio);
 

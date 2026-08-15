@@ -37,7 +37,7 @@
     <nav class="nav-links">
       <a href="#vibe">вайб</a>
       <a href="#crest">герб</a>
-      <a href="#family">семья</a>
+      <a href="#family">альбом</a>
       <a href="#anthem">гимн</a>
       <a href="#anya">аня бро</a>
     </nav>
@@ -188,25 +188,34 @@
 
     <section class="section family" id="family">
       <div class="section-head reveal">
-        <p class="script">наша семья</p>
+        <p class="script">семейный альбом</p>
         <h2>One family —<br /><em>many stars</em></h2>
-        <p class="lede center">У каждой свой голос, свой блог, свой сюжет. Но ярче всего мы сияем семьёй.</p>
+        <p class="lede center">тогда и сейчас · маленькие мечты, которые выросли в большую семью</p>
       </div>
-      <div class="sticker-board reveal" id="members" aria-label="вайб fam core">
+
+      <div class="album-legend reveal" aria-hidden="true">
+        <span>тогда</span>
+        <i>♡</i>
+        <span>сейчас</span>
+      </div>
+
+      <div class="album-masonry" id="album" aria-label="Семейный альбом Fam Core"></div>
+
+      <div class="sticker-board sticker-board-slim reveal" aria-label="вайб fam core">
         <span class="sticker s-cream rot-2">brunch ♡</span>
         <span class="sticker s-choc rot-n3">energy</span>
         <span class="sticker s-milk stamp-edge">fam core</span>
         <span class="sticker s-pink rot-4">ugc ✦</span>
         <span class="sticker s-cream ticket rot-n2">рилсы на миллион</span>
-        <span class="sticker s-milk rot-3">стиль</span>
-        <span class="sticker s-choc seal">♡</span>
-        <span class="sticker s-cream rot-n4">локации</span>
-        <span class="sticker s-pink rot-1">бренд-коллабы</span>
         <span class="sticker s-milk note rot-n1">семья рядом</span>
-        <span class="sticker s-choc rot-2">харизма</span>
-        <span class="sticker s-cream stamp-edge rot-3">with love</span>
       </div>
     </section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <img src="" alt="" id="lightboxImg" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
 
     <section class="section anthem" id="anthem">
       <div class="anthem-card reveal">
