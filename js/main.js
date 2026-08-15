@@ -60,8 +60,8 @@
     });
   }
 
-  let ready = false;
   let playing = false;
+  const hasTrack = Boolean(cfg.audio);
 
   const setPlaying = (on) => {
     playing = on;
@@ -71,41 +71,61 @@
   };
 
   const tryPlay = async () => {
-    if (!ready) {
-      hint.textContent = "положи трек в assets/anthem.mp3";
-      hint.style.opacity = "1";
+    if (!hasTrack) {
+      hint.textContent = "скоро здесь будет наш трек";
       return;
     }
+
+    // На iPhone звук можно стартовать только по тапу — грузим и играем сразу здесь
+    if (!audio.src) {
+      audio.src = cfg.audio;
+    }
+
     try {
       if (playing) {
         audio.pause();
         setPlaying(false);
-      } else {
-        await audio.play();
-        setPlaying(true);
+        hint.textContent = "нажми на пластинку — включится гимн";
+        return;
       }
-    } catch {
-      hint.textContent = "нажми ещё раз, чтобы включить звук";
+
+      hint.textContent = "включаем…";
+      await audio.play();
+      setPlaying(true);
+      hint.textContent = "играет · нажми ещё раз, чтобы остановить";
+    } catch (err) {
+      setPlaying(false);
+      hint.textContent = "нажми ещё раз — и гимн включится";
     }
   };
 
-  if (cfg.audio) {
+  if (hasTrack) {
+    audio.preload = "metadata";
     audio.src = cfg.audio;
-    const probe = new Audio();
-    probe.src = cfg.audio;
-    probe.addEventListener("canplaythrough", () => {
-      ready = true;
-      hint.textContent = "нажми на пластинку — включится гимн";
+    hint.textContent = "нажми на пластинку — включится гимн";
+
+    audio.addEventListener("playing", () => {
+      setPlaying(true);
+      hint.textContent = "играет · нажми ещё раз, чтобы остановить";
     });
-    probe.addEventListener("error", () => {
-      ready = false;
-      hint.textContent = "скоро здесь будет наш трек";
+    audio.addEventListener("pause", () => {
+      if (!audio.ended) {
+        setPlaying(false);
+        hint.textContent = "нажми на пластинку — включится гимн";
+      }
+    });
+    audio.addEventListener("error", () => {
+      setPlaying(false);
+      hint.textContent = "не удалось загрузить трек — обнови страницу";
     });
   } else {
     hint.textContent = "скоро здесь будет наш трек";
   }
 
-  audio.addEventListener("ended", () => setPlaying(false));
+  audio.addEventListener("ended", () => {
+    setPlaying(false);
+    hint.textContent = "нажми на пластинку — включится снова";
+  });
   audioBtn.addEventListener("click", tryPlay);
   vinyl.addEventListener("click", tryPlay);
 })();
