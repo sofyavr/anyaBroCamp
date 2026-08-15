@@ -21,6 +21,7 @@ window.FAMCORE = {
     { photo: "assets/album/star-11.png", name: "" },
     { photo: "assets/album/star-12.png", name: "" },
     { photo: "assets/album/star-13.png", name: "" },
-    { photo: "assets/album/star-14.png", name: "" }
+    { photo: "assets/album/star-14.png", name: "" },
+    { photo: "assets/album/star-15.png", name: "" }
   ]
 };
