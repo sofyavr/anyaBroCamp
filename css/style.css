@@ -958,9 +958,29 @@ body::after {
 
 .lyrics-body {
   margin-top: 1.4rem;
+  max-height: min(52vh, 420px);
+  overflow-y: auto;
+  padding-right: 0.6rem;
   font-family: var(--serif);
-  font-size: 1.35rem;
-  line-height: 1.45;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  scrollbar-width: thin;
+  scrollbar-color: var(--beige) transparent;
+}
+
+.lyrics-body p + p {
+  margin-top: 1rem;
+}
+
+.anthem-tag {
+  margin-top: 0.5rem;
+  font-family: var(--script);
+  font-size: 1.55rem;
+  color: #f0c9d4;
+}
+
+.lyric-finale {
+  color: #f0c9d4;
 }
 
 .lyric-label {

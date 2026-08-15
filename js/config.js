@@ -4,17 +4,7 @@
 ───────────────────────────────────────────── */
 
 window.FAMCORE = {
-  // Положи файл в папку assets и укажи путь, например: "assets/anthem.mp3"
-  audio: "assets/anthem.mp3",
 
-  // Каждая девочка = Polaroid + куплет гимна
-  members: [
-    // Пример:
-    // {
-    //   name: "Катя",
-    //   handle: "@katya",
-    //   verse: "снимаю свет на рилсы, в кадре — только кайф",
-    //   photo: "assets/katya.jpg"
-    // },
-  ]
+  audio: "assets/anthem.mp3",
+  members: []
 };
